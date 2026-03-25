@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import { cn } from "@/lib/utils";
 import { ClerkProvider } from "@clerk/nextjs";
 import "@/lib/timeAgo"
+import { Toaster } from "sonner";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -39,6 +40,7 @@ export default function RootLayout({
           <div className="md:bg-[#F4F2EE] flex-1 w-full">
             <main className="max-w-6xl mx-auto">
               {children}
+              <Toaster position="top-right"/>
             </main>
           </div>
 

@@ -15,6 +15,7 @@ import { readFileAsDataUrl } from "@/lib/utils"
 import Image from "next/image"
 import { Images } from "lucide-react"
 import { createPostAction } from "@/lib/serveractions"
+import { toast } from "sonner"
 export function PostDialog({ setOpen, open, src }: { setOpen: any, open: boolean, src: string }) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [selectedFile, setSelectedFile] = useState<string>("");
@@ -35,9 +36,9 @@ export function PostDialog({ setOpen, open, src }: { setOpen: any, open: boolean
     const postActionHandler = async (formData: FormData) => {
         const inputText = formData.get('inputText') as string;
         try {
-            await createPostAction(inputText,selectedFile);
+            await createPostAction(inputText, selectedFile);
         } catch (error) {
-            console.log('error occured',error);
+            console.log('error occured', error);
         }
         setInputText("");
         setOpen(false);
@@ -56,7 +57,14 @@ export function PostDialog({ setOpen, open, src }: { setOpen: any, open: boolean
                         </div>
                     </DialogTitle>
                 </DialogHeader>
-                <form action={postActionHandler}>
+                <form action={(formData) => {
+                    const promise = postActionHandler(formData)
+                    toast.promise(promise,{
+                        loading:'Creating post...',
+                        success:'Post created',
+                        error:'Failed to create post'
+                    })
+                }}>
                     <div className="flex flex-col">
                         <Textarea value={inputText} onChange={changeHandler} id="name" name="inputText" className="border-none text-lg focus-visible:ring-0" placeholder="Type your message here." />
                         <div className="my-1">
